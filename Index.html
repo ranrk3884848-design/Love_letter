@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Love Letter Generator</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(to right, #ffcccc, #ffe6e6);
+    }
+    input, select, button {
+      padding: 10px;
+      margin: 10px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: none;
+    }
+    button {
+      background-color: #ff4d4d;
+      color: white;
+    }
+    #letter {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #b30000;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+
+<h1>❤️ Love Letter Generator ❤️</h1>
+
+<input type="text" id="name" placeholder="Enter your love name">
+<br>
+
+<select id="mood">
+  <option value="romantic">Romantic 😍</option>
+  <option value="sad">Sad 😢</option>
+  <option value="funny">Funny 😂</option>
+</select>
+<br>
+
+<button onclick="generateLetter()">Generate</button>
+<button onclick="randomLetter()">Random 🎲</button>
+<button onclick="copyText()">Copy 📋</button>
+<button onclick="shareText()">Share 📲</button>
+
+<div id="letter"></div>
+
+<script>
+function generateLetter() {
+  var name = document.getElementById("name").value;
+  var mood = document.getElementById("mood").value;
+  var letter = "";
+
+  if (mood === "romantic") {
+    letter = "Dear " + name + ", ❤️\n\nTum meri duniya ho 💖";
+  } else if (mood === "sad") {
+    letter = "Dear " + name + ", 😢\n\nTumhari yaad aa rahi hai 💔";
+  } else {
+    letter = "Dear " + name + ", 😂\n\nTum meri WiFi ho 🤣";
+  }
+
+  document.getElementById("letter").innerText = letter;
+}
+
+// 🎲 Random Letter
+function randomLetter() {
+  var names = ["Jaan", "Baby", "Shona"];
+  var randomName = names[Math.floor(Math.random() * names.length)];
+  document.getElementById("name").value = randomName;
+
+  var moods = ["romantic", "sad", "funny"];
+  var randomMood = moods[Math.floor(Math.random() * moods.length)];
+  document.getElementById("mood").value = randomMood;
+
+  generateLetter();
+}
+
+// 📋 Copy
+function copyText() {
+  var text = document.getElementById("letter").innerText;
+  navigator.clipboard.writeText(text);
+  alert("Copied!");
+}
+
+// 📲 Share
+function shareText() {
+  var text = document.getElementById("letter").innerText;
+
+  if (navigator.share) {
+    navigator.share({
+      title: "Love Letter",
+      text: text
+    });
+  } else {
+    alert("Sharing not supported on this device");
+  }
+}
+</script>
+
+</body>
+</html>
